@@ -1,7 +1,7 @@
 @echo off
 title OmniRoute Gateway Daemon (Port 20128)
 echo ================================================================================
-echo               OMNIRUTE INFERENCE GATEWAY - PERSISTENT DAEMON
+echo               OMNIROUTE INFERENCE GATEWAY - PERSISTENT DAEMON
 echo ================================================================================
 
 :: Check if OmniRoute is already running on port 20128
@@ -24,6 +24,14 @@ if %ERRORLEVEL% EQU 0 (
 
 if not defined OMNI_BIN (
     if exist "%APPDATA%\npm\omniroute.cmd" set "OMNI_BIN=%APPDATA%\npm\omniroute.cmd"
+)
+
+if not defined OMNI_BIN (
+    if exist "%LOCALAPPDATA%\pnpm\bin\omniroute.cmd" set "OMNI_BIN=%LOCALAPPDATA%\pnpm\bin\omniroute.cmd"
+)
+
+if not defined OMNI_BIN (
+    if exist "%USERPROFILE%\.pnpm\omniroute.cmd" set "OMNI_BIN=%USERPROFILE%\.pnpm\omniroute.cmd"
 )
 
 if not defined OMNI_BIN (
